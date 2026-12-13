@@ -57,7 +57,7 @@ python3 tools/generate-ssc-coefficients.py --check
 python3 tests/test-sanscript.py
 ```
 
-A CI usa o HTDL e o FluxStyle da `main` (o FluxStyle é clonado com `git` (o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita); veja `.github/workflows/ci.yml`.
+A CI usa o HTDL e o FluxStyle da `main`. O FluxStyle é clonado com `git` direto porque o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita; veja `.github/workflows/ci.yml`.
 
 ## Licença
 
