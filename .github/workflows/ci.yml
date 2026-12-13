@@ -1,0 +1,37 @@
+name: SansSCript
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      # actions/checkout não aceita repositórios com objetos SHA-256, então o checkout é manual.
+      - name: Checkout (repositório SHA-256)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin https://github.com/${{ github.repository }}
+          git fetch -q --depth 1 origin "${{ github.event.pull_request.head.ref || github.ref_name }}"
+          git checkout -q FETCH_HEAD
+      - name: Compilador AssisScript (master)
+        uses: actions/checkout@v4
+        with:
+          repository: Vibe-O-Coder/AssisScript
+          ref: master
+          path: .assisscript
+      - name: HTDL (main)
+        uses: actions/checkout@v4
+        with:
+          repository: Vibe-O-Coder/Hypertext-Div-Language-HTDL-
+          ref: main
+          path: .htdl
+      # Também SHA-256: clonado pelo nome do ramo.
+      - name: FluxStyle
+        run: git clone -q --depth 1 --branch main https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
+      - run: make -C .assisscript -B bin/assis
+      - name: Coeficientes das molas
+        run: python3 tools/generate-ssc-coefficients.py --check
+      - name: Testes SansSCript
+        run: python3 tests/test-sanscript.py
+      - name: Exemplo FS + SSC compila com estas versões
+        run: ASSIS_PATH="$PWD:$PWD/.fluxstyle:$PWD/.htdl" .assisscript/bin/assis check exemplos/54_fluxstyle_sanscript.assis
