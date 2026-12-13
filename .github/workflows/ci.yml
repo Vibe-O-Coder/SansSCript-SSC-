@@ -6,7 +6,13 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout não aceita repositórios com objetos SHA-256, então o checkout é manual.
+      - name: Checkout (repositório SHA-256)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin https://github.com/${{ github.repository }}
+          git fetch -q --depth 1 origin "${{ github.event.pull_request.head.ref || github.ref_name }}"
+          git checkout -q FETCH_HEAD
       - name: Compilador AssisScript (master)
         uses: actions/checkout@v4
         with:
@@ -19,12 +25,9 @@ jobs:
           repository: Vibe-O-Coder/Hypertext-Div-Language-HTDL-
           ref: d49aa0e65b57f00f40e19e0de44735b12890f7a8
           path: .htdl
-      - name: FluxStyle (versão fixada)
-        uses: actions/checkout@v4
-        with:
-          repository: Vibe-O-Coder/FluxStyle-FS-
-          ref: ea9b4c51ff4af8fc93d4624363b22279f75b0f1a35adc5ecd3f62fbded796d6a
-          path: .fluxstyle
+      # Também SHA-256: clonado pelo nome do ramo. Troque para main quando FluxStyle-FS#1 entrar.
+      - name: FluxStyle
+        run: git clone -q --depth 1 --branch claude/project-thread-ttu9wg https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
       - run: make -C .assisscript -B bin/assis
       - name: Coeficientes das molas
         run: python3 tools/generate-ssc-coefficients.py --check

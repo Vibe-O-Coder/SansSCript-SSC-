@@ -57,7 +57,7 @@ python3 tools/generate-ssc-coefficients.py --check
 python3 tests/test-sanscript.py
 ```
 
-As versões do HTDL e do FluxStyle usadas pela CI estão fixadas em `.github/workflows/ci.yml`.
+A CI fixa o HTDL num commit e clona o FluxStyle pelo nome do ramo (o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita); veja `.github/workflows/ci.yml`.
 
 ## Licença
 
