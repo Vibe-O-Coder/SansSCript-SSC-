@@ -19,15 +19,15 @@ jobs:
           repository: Vibe-O-Coder/AssisScript
           ref: master
           path: .assisscript
-      - name: HTDL (versão fixada)
+      - name: HTDL (main)
         uses: actions/checkout@v4
         with:
           repository: Vibe-O-Coder/Hypertext-Div-Language-HTDL-
-          ref: d49aa0e65b57f00f40e19e0de44735b12890f7a8
+          ref: main
           path: .htdl
-      # Também SHA-256: clonado pelo nome do ramo. Troque para main quando FluxStyle-FS#1 entrar.
+      # Também SHA-256: clonado pelo nome do ramo.
       - name: FluxStyle
-        run: git clone -q --depth 1 --branch claude/project-thread-ttu9wg https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
+        run: git clone -q --depth 1 --branch main https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
       - run: make -C .assisscript -B bin/assis
       - name: Coeficientes das molas
         run: python3 tools/generate-ssc-coefficients.py --check
