@@ -1,0 +1,18 @@
+ssc 0.3;
+
+// Uma bancada: cartões caem, se empilham e podem ser arrastados e arremessados.
+world Workbench {
+    gravity: 0px, 900px;
+    bounds: contain;
+
+    body .card { restitution: 0.25; friction: 0.5; draggable: true; }
+    body .weight { restitution: 0.05; friction: 1; }
+}
+
+// Molas continuam valendo fora do mundo.
+motion Toolbar {
+    spring(target: fs.target.offsetY, preset: snappy) -> presentation.offsetY;
+}
+
+bind #workbench to Workbench;
+bind .toolbar to Toolbar;

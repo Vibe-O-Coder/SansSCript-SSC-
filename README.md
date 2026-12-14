@@ -29,6 +29,8 @@ bind .card to CardMotion;
 - **SSC 0.2:** [docs/SSC-0.2.md](docs/SSC-0.2.md): qualquer frequência e amortecimento, presets,
   canais de escala, rotação e opacidade (precisa do FluxStyle 0.3) e listas no `bind`.
   Exemplo em [`exemplos/0.2`](exemplos/0.2).
+- **SSC 0.3:** [docs/SSC-0.3.md](docs/SSC-0.3.md): mundos físicos delimitados, com gravidade, paredes,
+  colisão entre caixas, arrastar e arremessar. Exemplo em [`exemplos/0.3`](exemplos/0.3).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-sanscript.md](docs/BIBLIOTECA-sanscript.md).
 - **Especificação (rascunho):** [referência do SSC](docs/especificacao/11-ssc-referencia.md) e
   [propostas visuais e SSC](docs/especificacao/07-propostas-visuais-e-ssc.md).
@@ -59,6 +61,7 @@ make -C ../AssisScript -B bin/assis
 python3 tools/generate-ssc-coefficients.py --check
 python3 tests/test-sanscript.py
 python3 tests/test-sanscript-02.py
+python3 tests/test-sanscript-03.py
 ```
 
 A CI usa o HTDL e o FluxStyle da `main` (ou o ramo do FluxStyle com o mesmo nome do PR, quando existe). O FluxStyle é clonado com `git` direto porque o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita; veja `.github/workflows/ci.yml`.

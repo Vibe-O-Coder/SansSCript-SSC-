@@ -40,5 +40,7 @@ jobs:
         run: python3 tests/test-sanscript.py
       - name: Testes SansSCript 0.2
         run: python3 tests/test-sanscript-02.py
+      - name: Testes SansSCript 0.3 (mundos)
+        run: python3 tests/test-sanscript-03.py
       - name: Exemplo FS + SSC compila com estas versões
         run: ASSIS_PATH="$PWD:$PWD/.fluxstyle:$PWD/.htdl" .assisscript/bin/assis check exemplos/54_fluxstyle_sanscript.assis

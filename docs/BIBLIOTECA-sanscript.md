@@ -59,3 +59,8 @@ Continuação 14/12/2026 (SSC 0.2): cabeçalho `ssc 0.2;`, presets (`preset Nome
 `gentle`/`snappy`/`bouncy`/`slow`), qualquer frequência/dampingRatio dentro das faixas pelo
 gerador inteiro `generate()` (espelho em tools/ssc_generator.py), canais scale/rotate/opacity
 lidos de target.scale/rotate/opacity do FS 0.3 e listas no `bind`. Detalhes em [SSC-0.2.md](SSC-0.2.md).
+
+Continuação 14/12/2026 (SSC 0.3): `world`/`body` e a classe `World` (gravidade, paredes,
+colisão de caixas, arrastar/arremessar, repouso, movimento reduzido e proteção). API do host:
+`Program.region`, `Program.world`, `Program.add_body`, `World.settle/advance/offset/grab/drag/release/protect`.
+Detalhes em [SSC-0.3.md](SSC-0.3.md).

@@ -1,0 +1,36 @@
+import "std/sanscript.assis";
+// SSC 0.3 world driver. stdin: one scenario letter, newline, then the SSC source.
+// Region #bench is 400 x 300 px; #a is at (20,20), #b at (200,20) unless the scenario moves it; both 50 x 50 px.
+safe fn px(v:int):int{return v*65536;}
+safe fn show(borrow world:sanscript::World,a:doctree::NodeId,b:doctree::NodeId):void{
+    print(world.offset(a,1).value,world.offset(a,2).value,world.offset(b,1).value,world.offset(b,2).value,world.asleep());
+}
+safe fn main():int{
+    own input:*byte=try_alloc<byte>(65537);own chunk:*byte=try_alloc<byte>(4096);if(input==null || chunk==null){return 2;}let size:int=0;
+    while(true){val n:int=read_bytes(chunk,4096);if(n<0){return 2;}if(n==0){break;}if(n>65536-size){return 2;}
+        for(let i:int=0;i<n;i++){input[size+i]=chunk[i];}size+=n;}
+    if(size<2){return 2;}val scenario:int=int(input[0]);
+    own program:sanscript::Program=try_new sanscript::Program(slice_of(input,2,size-2),1000000);if(program==null){return 2;}
+    val d:htdl::Diagnostic=program.diagnostic();print(d.code,d.start+2,d.end+2,d.line,d.column,d.end_line,d.end_column);if(!program.is_open()){return 0;}
+    own store:documents::Store=try_new documents::Store(1000000,1000,100);if(store==null){return 2;}
+    assert(htdl::load_catalog(store,1,utf8("<div type=document version=\"0.1\" lang=en><div type=head><div type=title>W</div></div><div type=body><div type=container id=bench class=bench><div type=container id=a class=\"piece handle\"></div><div type=container id=b class=piece></div><div type=container id=c class=label></div></div></div></div>")).code==0);
+    val bench:doctree::NodeId=htdl::find_id(store.active_document().nodes(),utf8("bench"));
+    val a:doctree::NodeId=htdl::find_id(store.active_document().nodes(),utf8("a"));val b:doctree::NodeId=htdl::find_id(store.active_document().nodes(),utf8("b"));
+    val c:doctree::NodeId=htdl::find_id(store.active_document().nodes(),utf8("c"));
+    val index:int=program.region(store.active_document(),bench);print(index,program.region(store.active_document(),a));if(index<0){return 0;}
+    own world:sanscript::World=program.world(index,px(400),px(300));if(world==null){return 2;}print(world.status());if(!world.is_open()){return 0;}
+    let bx:int=200;if(scenario==115){bx=20;}
+    print(program.add_body(world,index,store.active_document(),a,px(20),px(20),px(50),px(50)),
+          program.add_body(world,index,store.active_document(),b,px(bx),px(120),px(50),px(50)),
+          program.add_body(world,index,store.active_document(),c,px(0),px(0),px(10),px(10)),
+          program.add_body(world,index,store.active_document(),a,px(20),px(20),px(50),px(50)),world.bodies());
+    // f: free fall; s: stacked; t: drag and throw; r: reduced motion; p: protected obstacle; z: settle.
+    if(scenario==122){print(world.settle());show(world,a,b);return 0;}
+    if(scenario==112){print(world.protect(b,true));}
+    if(scenario==116 || scenario==114){print(world.settle());val reduced:bool=scenario==114;
+        print(world.advance(8,true,reduced),world.grab(a,px(45),world.offset(a,2).value+px(45)),world.grab(b,px(0),px(0)));
+        for(let i:int=1;i<=12;i++){print(world.drag(px(45+i*20),px(200-i*10)),world.advance(8,true,reduced));show(world,a,b);}
+        print(world.release());}
+    for(let i:int=0;i<360;i++){let delta:int=8;if(i%3==0){delta=9;}print(world.advance(delta,true,scenario==114));show(world,a,b);}
+    return 0;
+}
