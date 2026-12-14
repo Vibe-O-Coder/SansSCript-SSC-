@@ -1,0 +1,13 @@
+fluxstyle 0.3;
+
+// O FS decide PARA ONDE o cartão vai: deslocamento, escala, giro e opacidade.
+flow Card {
+    input expanded: bool = state("card.expanded", false);
+    input hovered: bool = self.hovered;
+    choose(expanded, -8px, 0px) -> target.offsetY;
+    choose(hovered, 1.04, 1) -> target.scale;
+    choose(expanded, 2deg, 0deg) -> target.rotate;
+    1 -> target.opacity;
+}
+
+bind .card to Card;

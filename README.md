@@ -26,6 +26,9 @@ bind .card to CardMotion;
   referência em [`exemplos/rascunho/spring_reference.py`](exemplos/rascunho/spring_reference.py)
   por [`tools/generate-ssc-coefficients.py`](tools/generate-ssc-coefficients.py).
   Depende do FluxStyle e do HTDL.
+- **SSC 0.2:** [docs/SSC-0.2.md](docs/SSC-0.2.md): qualquer frequência e amortecimento, presets,
+  canais de escala, rotação e opacidade (precisa do FluxStyle 0.3) e listas no `bind`.
+  Exemplo em [`exemplos/0.2`](exemplos/0.2).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-sanscript.md](docs/BIBLIOTECA-sanscript.md).
 - **Especificação (rascunho):** [referência do SSC](docs/especificacao/11-ssc-referencia.md) e
   [propostas visuais e SSC](docs/especificacao/07-propostas-visuais-e-ssc.md).
@@ -55,9 +58,10 @@ repositório ou indicados por `ASSISSCRIPT_ROOT`, `HTDL_ROOT` e `FLUXSTYLE_ROOT`
 make -C ../AssisScript -B bin/assis
 python3 tools/generate-ssc-coefficients.py --check
 python3 tests/test-sanscript.py
+python3 tests/test-sanscript-02.py
 ```
 
-A CI usa o HTDL e o FluxStyle da `main`. O FluxStyle é clonado com `git` direto porque o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita; veja `.github/workflows/ci.yml`.
+A CI usa o HTDL e o FluxStyle da `main` (ou o ramo do FluxStyle com o mesmo nome do PR, quando existe). O FluxStyle é clonado com `git` direto porque o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita; veja `.github/workflows/ci.yml`.
 
 ## Licença
 

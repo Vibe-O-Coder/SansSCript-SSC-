@@ -1,0 +1,13 @@
+ssc 0.2;
+
+// O SSC decide COMO o cartão chega lá: cada canal tem a sua mola.
+preset Lift { frequency: 3.5Hz; dampingRatio: 0.7; }
+
+motion CardMotion {
+    spring(target: fs.target.offsetY, preset: Lift) -> presentation.offsetY;
+    spring(target: fs.target.scale, preset: bouncy) -> presentation.scale;
+    spring(target: fs.target.rotate, preset: gentle) -> presentation.rotate;
+    spring(target: fs.target.opacity, frequency: 2Hz, dampingRatio: 1) -> presentation.opacity;
+}
+
+bind .card, #featured to CardMotion;

@@ -26,7 +26,7 @@ do mesmo motion não duplica produtor; conflitos entre motions são S301. FS dev
 produzir explicitamente o destino de cada eixo, senão S302. Sem correspondência
 produz Motion válido sem canais; não há aviso S303 nesta API mínima.
 
-Motion tem até dois canais. `update(document,style)` copia destinos de versão
+Motion tem até cinco canais (SSC 0.2; no 0.1, dois). `update(document,style)` copia destinos de versão
 nova da mesma identidade e conserva posição/velocidade no retargeting.
 `advance(document,elapsed_ms,tab_visible,node_visible,protected,reduced)`
 consome elapsed entre 0 e 60000 ms, em passos 1/120 s e teto oito por chamada.
@@ -35,7 +35,7 @@ nó oculto retorna no destino; proteção congela a posição e zera velocidade;
 movimento reduzido aplica destino. O host calcula proteção de ancestrais e
 fornece políticas/tempo; não há relógio acessível à página.
 
-`at(axis)` e `speed(axis)` devolvem Number, eixo 1=X/2=Y; `asleep()` consulta
+`at(axis)` e `speed(axis)` devolvem Number, eixo 1=X/2=Y/3=scale/4=rotate/5=opacity; `asleep()` consulta
 repouso, `version()` consulta origem, `close()` libera e invalida. Navegação ou
 remoção detectada pelo Document fecha o Motion antes de novo avanço. Qualquer
 uso após close retorna S403. Consultas de eixo ausente retornam S302.
@@ -54,3 +54,8 @@ declara `motion-0.1-experimental` completo nem um gate visual aprovado.
 Continuação 04/11/2026: `Motion.moving()` distingue dinâmica ativa de repouso,
 pausa, hidden e proteção. É consulta para o agendador do shell; não muda
 coeficientes, frequência, rounding ou o limite de oito passos por amostra.
+
+Continuação 14/12/2026 (SSC 0.2): cabeçalho `ssc 0.2;`, presets (`preset Nome {...}` e
+`gentle`/`snappy`/`bouncy`/`slow`), qualquer frequência/dampingRatio dentro das faixas pelo
+gerador inteiro `generate()` (espelho em tools/ssc_generator.py), canais scale/rotate/opacity
+lidos de target.scale/rotate/opacity do FS 0.3 e listas no `bind`. Detalhes em [SSC-0.2.md](SSC-0.2.md).
