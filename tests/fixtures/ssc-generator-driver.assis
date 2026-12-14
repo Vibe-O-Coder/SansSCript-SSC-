@@ -1,0 +1,12 @@
+import "std/sanscript.assis";
+// Prints the canonical generator on a 25 x 25 grid of odd Q16 inputs plus the domain corners.
+safe fn main():int{
+    for(let i:int=0;i<=24;i++){for(let j:int=0;j<=24;j++){
+        val f:int=32768+i*25213+(i*7919)%101;val d:int=6554+j*10649+(j*104729)%97;
+        val m:sanscript::Matrix=sanscript::generate(f,d);print(f,d,m.code,m.m11,m.m12,m.m21,m.m22);}}
+    val corners:sanscript::Matrix=sanscript::generate(655360,262144);print(655360,262144,corners.code,corners.m11,corners.m12,corners.m21,corners.m22);
+    val low:sanscript::Matrix=sanscript::generate(32768,6554);print(32768,6554,low.code,low.m11,low.m12,low.m21,low.m22);
+    val out:sanscript::Matrix=sanscript::generate(32767,6554);print(32767,6554,out.code,out.m11,out.m12,out.m21,out.m22);
+    val far:sanscript::Matrix=sanscript::generate(65536,262145);print(65536,262145,far.code,far.m11,far.m12,far.m21,far.m22);
+    return 0;
+}

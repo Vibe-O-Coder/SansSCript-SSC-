@@ -25,13 +25,22 @@ jobs:
           repository: Vibe-O-Coder/Hypertext-Div-Language-HTDL-
           ref: main
           path: .htdl
-      # Também SHA-256: clonado pelo nome do ramo.
+      # Também SHA-256: clonado pelo nome do ramo. Um ramo do FluxStyle com o mesmo nome
+      # deste PR é usado quando existe, para testar mudanças coordenadas dos dois lados.
       - name: FluxStyle
-        run: git clone -q --depth 1 --branch main https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
+        run: |
+          branch="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          if ! git ls-remote --exit-code --heads https://github.com/Vibe-O-Coder/FluxStyle-FS- "$branch" >/dev/null; then branch=main; fi
+          echo "FluxStyle: $branch"
+          git clone -q --depth 1 --branch "$branch" https://github.com/Vibe-O-Coder/FluxStyle-FS- .fluxstyle
       - run: make -C .assisscript -B bin/assis
       - name: Coeficientes das molas
         run: python3 tools/generate-ssc-coefficients.py --check
       - name: Testes SansSCript
         run: python3 tests/test-sanscript.py
+      - name: Testes SansSCript 0.2
+        run: python3 tests/test-sanscript-02.py
+      - name: Testes SansSCript 0.3 (mundos)
+        run: python3 tests/test-sanscript-03.py
       - name: Exemplo FS + SSC compila com estas versões
         run: ASSIS_PATH="$PWD:$PWD/.fluxstyle:$PWD/.htdl" .assisscript/bin/assis check exemplos/54_fluxstyle_sanscript.assis
