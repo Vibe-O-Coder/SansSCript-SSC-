@@ -1,0 +1,10 @@
+ssc 0.4;
+
+motion Giro {
+    spring(target: fs.target.rotateY, preset: bouncy) -> presentation.rotateY;
+    spring(target: fs.target.rotateX, preset: gentle) -> presentation.rotateX;
+    spring(target: fs.target.scaleX, preset: snappy) -> presentation.scaleX;
+    spring(target: fs.target.y, frequency: 3Hz, dampingRatio: 0.6) -> presentation.y;
+}
+
+bind #cubo to Giro;

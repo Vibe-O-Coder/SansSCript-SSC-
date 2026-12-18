@@ -31,6 +31,9 @@ bind .card to CardMotion;
   Exemplo em [`exemplos/0.2`](exemplos/0.2).
 - **SSC 0.3:** [docs/SSC-0.3.md](docs/SSC-0.3.md): mundos físicos delimitados, com gravidade, paredes,
   colisão entre caixas, arrastar e arremessar. Exemplo em [`exemplos/0.3`](exemplos/0.3).
+- **SSC 0.4:** [docs/SSC-0.4.md](docs/SSC-0.4.md): molas nos nove canais 3D do FluxStyle 0.5
+  (`x`, `y`, `z`, `rotateX/Y/Z`, `scaleX/Y/Z`) para objetos das cenas do HTDL 0.7. Primeira etapa do SSC 1.0
+  com 3D em tempo real. Exemplo em [`exemplos/0.4`](exemplos/0.4).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-sanscript.md](docs/BIBLIOTECA-sanscript.md).
 - **Especificação (rascunho):** [referência do SSC](docs/especificacao/11-ssc-referencia.md) e
   [propostas visuais e SSC](docs/especificacao/07-propostas-visuais-e-ssc.md).
