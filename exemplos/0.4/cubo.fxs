@@ -1,0 +1,13 @@
+fluxstyle 0.5;
+
+flow Cubo {
+    input aberto: bool = state("cubo.aberto", false);
+    input sobre: bool = self.hovered;
+    40 -> target.y;
+    choose(aberto, 45deg, 0deg) -> target.rotateY;
+    20deg -> target.rotateX;
+    choose(sobre, 1.2, 1) -> target.scaleX;
+}
+
+bind #cubo to Cubo;
+style model[shape=plane] { scaleX: 10; scaleZ: 10; y: -1; }
