@@ -46,7 +46,7 @@ class SanScript04(ssc02.SanScript02):
         for n in NAMES:
             self.parse(H+one(n))
             for header in ['ssc 0.2;\n','ssc 0.3;\n']:self.parse(header+one(n),203)
-        self.parse('ssc 0.5;'+one('x'),101)
+        self.parse('ssc 0.6;'+one('x'),101)
         self.parse(H+'motion C{spring(target:fs.target.x,preset:gentle)->presentation.y;}',203)
         # 0.4 keeps worlds (0.3) and the 2D channels.
         self.parse(H+'world W { gravity: 0px, 900px; bounds: contain; body .b { restitution: 0.2; friction: 0.3; } } bind #card to W;')

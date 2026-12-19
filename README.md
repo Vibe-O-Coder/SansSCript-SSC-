@@ -34,6 +34,9 @@ bind .card to CardMotion;
 - **SSC 0.4:** [docs/SSC-0.4.md](docs/SSC-0.4.md): molas nos nove canais 3D do FluxStyle 0.5
   (`x`, `y`, `z`, `rotateX/Y/Z`, `scaleX/Y/Z`) para objetos das cenas do HTDL 0.7. Primeira etapa do SSC 1.0
   com 3D em tempo real. Exemplo em [`exemplos/0.4`](exemplos/0.4).
+- **SSC 0.5:** [docs/SSC-0.5.md](docs/SSC-0.5.md): mundos físicos dentro das cenas 3D (`space: scene`), com
+  gravidade em três eixos, esferas, caixas e planos fixos, arrastar e arremessar no espaço.
+  Exemplo em [`exemplos/0.5`](exemplos/0.5).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-sanscript.md](docs/BIBLIOTECA-sanscript.md).
 - **Especificação (rascunho):** [referência do SSC](docs/especificacao/11-ssc-referencia.md) e
   [propostas visuais e SSC](docs/especificacao/07-propostas-visuais-e-ssc.md).
@@ -65,6 +68,8 @@ python3 tools/generate-ssc-coefficients.py --check
 python3 tests/test-sanscript.py
 python3 tests/test-sanscript-02.py
 python3 tests/test-sanscript-03.py
+python3 tests/test-sanscript-04.py
+python3 tests/test-sanscript-05.py
 ```
 
 A CI usa o HTDL e o FluxStyle da `main` (ou o ramo do FluxStyle com o mesmo nome do PR, quando existe). O FluxStyle é clonado com `git` direto porque o repositório dele usa objetos SHA-256, que o `actions/checkout` não aceita; veja `.github/workflows/ci.yml`.
