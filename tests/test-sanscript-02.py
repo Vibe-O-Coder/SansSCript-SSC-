@@ -72,7 +72,7 @@ class SanScript02(ssc01.SanScript):
     def test_header_gates_and_keeps_0_1(self):
         one='motion Card{spring(target:fs.target.offsetY,frequency:4Hz,dampingRatio:0.8)->presentation.offsetY;}bind .card to Card;'
         self.parse(one);self.parse('ssc 0.1;'+one);self.parse(H+one)
-        self.parse('ssc 0.5;'+one,101);self.parse('ssc 0.2 '+one,101)
+        self.parse('ssc 0.6;'+one,101);self.parse('ssc 0.2 '+one,101)
         self.parse('preset P{frequency:2Hz;dampingRatio:1;}',101)
         self.parse('motion C{spring(target:fs.target.offsetY,preset:gentle)->presentation.offsetY;}',201)
         self.parse('motion C{spring(target:fs.target.scale,frequency:4Hz,dampingRatio:0.8)->presentation.scale;}',203)
