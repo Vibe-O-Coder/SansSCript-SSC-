@@ -37,6 +37,8 @@ bind .card to CardMotion;
 - **SSC 0.5:** [docs/SSC-0.5.md](docs/SSC-0.5.md): mundos físicos dentro das cenas 3D (`space: scene`), com
   gravidade em três eixos, esferas, caixas e planos fixos, arrastar e arremessar no espaço.
   Exemplo em [`exemplos/0.5`](exemplos/0.5).
+- **SSC 1.0:** [docs/SSC-1.0.md](docs/SSC-1.0.md): `ssc 1.0;` congela tudo o que o 0.5 aceita (nada novo,
+  nada removido; canais, campos, faixas e erros estáveis em toda 1.x).
 - **Documentação da biblioteca:** [docs/BIBLIOTECA-sanscript.md](docs/BIBLIOTECA-sanscript.md).
 - **Especificação (rascunho):** [referência do SSC](docs/especificacao/11-ssc-referencia.md) e
   [propostas visuais e SSC](docs/especificacao/07-propostas-visuais-e-ssc.md).
